@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Bill Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Quattrocento+Sans&family=Liter&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .hero-title {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+            background: linear-gradient(135deg, #38B2AC, #4FD1C7, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    
+    <!-- Navigation -->
+    <nav class="glass-effect fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <h1 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-[#38B2AC] transition-colors">Home</a>
+                <a href="about.html" class="text-white hover:text-[#38B2AC] transition-colors">About</a>
+                <a href="demo.html" class="text-white hover:text-[#38B2AC] transition-colors">Demo</a>
+                <a href="#" class="text-[#38B2AC] font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-6">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h1 class="hero-title text-5xl md:text-6xl font-bold mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                Get in Touch
+            </h1>
+            <p class="text-white text-xl mb-8" style="font-family: 'Quattrocento Sans', sans-serif;">
+                Have questions about This Bill Analyzer? I'm here to help!
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="glass-effect rounded-2xl p-8 fade-in">
+                    <h2 class="text-3xl font-bold text-white mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                        Send me a Message
+                    </h2>
+                    
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white text-sm font-semibold mb-2">First Name</label>
+                                <input type="text" name="firstName" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:border-[#38B2AC] transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-white text-sm font-semibold mb-2">Last Name</label>
+                                <input type="text" name="lastName" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:border-[#38B2AC] transition-colors">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white text-sm font-semibold mb-2">Email Address</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:border-[#38B2AC] transition-colors">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white text-sm font-semibold mb-2">Subject</label>
+                            <select name="subject" class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white focus:outline-none focus:border-[#38B2AC] transition-colors">
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="demo">Request Demo</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="support">Technical Support</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white text-sm font-semibold mb-2">Message</label>
+                            <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:border-[#38B2AC] transition-colors resize-none" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-[#38B2AC] to-[#4FD1C7] text-white py-3 px-6 rounded-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="space-y-8">
+                    <!-- Contact Info -->
+                    <div class="glass-effect rounded-2xl p-8 fade-in">
+                        <h3 class="text-2xl font-bold text-white mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                            Contact Information
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Email</h4>
+                                    <p class="text-gray-300 text-sm">ketananikethan@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Phone</h4>
+                                    <p class="text-gray-300 text-sm">+91 8977000339</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Address</h4>
+                                    <p class="text-gray-300 text-sm">Netaji nagar lane 1, ESI, AG Colony, HYD, Telangana, 500018</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Social Media -->
+                    <div class="glass-effect rounded-2xl p-8 fade-in">
+                        <h3 class="text-2xl font-bold text-white mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                            Follow Me
+                        </h3>
+                        
+                        <div class="flex space-x-4">
+                            <a href="https://www.linkedin.com/in/nikethan-ketana-050522321" class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center hover:shadow-lg transform hover:scale-110 transition-all duration-300">
+                                <i class="fab fa-linkedin-in text-white"></i>
+                            </a>
+                            <a href="https://www.instagram.com/this_is_nikethan/" class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center hover:shadow-lg transform hover:scale-110 transition-all duration-300">
+                                <i class="fab fa-instagram text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 mt-16">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <h3 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h3>
+            </div>
+            <p class="text-gray-300 text-sm mb-4">© 2026 Bill Analyzer. Transforming utility bill confusion into clarity.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+            button.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-check mr-2"></i>Message Sent!';
+                button.classList.remove('from-[#38B2AC]', 'to-[#4FD1C7]');
+                button.classList.add('bg-green-500');
+                
+                // Show success notification
+                showNotification('Thank you! Your message has been sent successfully.', 'success');
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    this.reset();
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    button.classList.remove('bg-green-500');
+                    button.classList.add('from-[#38B2AC]', 'to-[#4FD1C7]');
+                }, 3000);
+            }, 2000);
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-6 z-50 p-4 rounded-lg shadow-lg max-w-sm ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-[#38B2AC] text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-auto text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Fade in animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

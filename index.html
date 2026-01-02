@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Quattrocento+Sans&family=Liter&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdmirror.com/npm/mathjax@3.2.2/es5/tex-svg.min.js"></script>
+    <style>
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: linear-gradient(135deg, #224afa 0%, #b5e643 100%);
+            min-height: 100vh;
+        }
+        .hero-title {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+            background: linear-gradient(135deg, #e4e3e3, #4FD1C7, #c2c1c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .upload-zone {
+            border: 3px dashed #063532;
+            transition: all 0.3s ease;
+        }
+        .upload-zone:hover {
+            border-color: #01332f;
+            background: rgba(56, 178, 172, 0.1);
+        }
+        .bill-result {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-left: 5px solid #38B2AC;
+        }
+        .savings-card {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 1px solid #10b981;
+        }
+        .loading-spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #38B2AC;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    
+    <!-- Navigation -->
+    <nav class="glass-effect fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <h1 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-white hover:text-[#38B2AC] transition-colors">Home</a>
+                <a href="about.html" class="text-white hover:text-[#38B2AC] transition-colors">About</a>
+                <a href="demo.html" class="text-white hover:text-[#38B2AC] transition-colors">Demo</a>
+                <a href="contact.html" class="text-white hover:text-[#38B2AC] transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h1 class="hero-title text-6xl md:text-8xl font-bold mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    Bill Analyzer
+                </h1>
+                <p class="text-white text-xl md:text-2xl mb-8 max-w-3xl mx-auto" style="font-family: 'Quattrocento Sans', sans-serif;">
+                    Transform your confusing utility bills into clear insights with AI-powered analysis
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 mb-8">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    Upload Your Utility Bill
+                </h2>
+                
+                <div id="uploadZone" class="upload-zone rounded-xl p-12 text-center cursor-pointer mb-8">
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-cloud-upload-alt text-6xl text-[#38B2AC] mb-4"></i>
+                        <h3 class="text-xl font-semibold text-white mb-2">Drop your bill here or click to upload</h3>
+                        <p class="text-gray-300">Supports PDF, JPG, PNG formats</p>
+                        <input type="file" id="billFile" accept=".pdf,.jpg,.jpeg,.png" class="hidden">
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button id="analyzeBtn" class="bg-gradient-to-r from-[#38B2AC] to-[#4FD1C7] text-white px-8 py-3 rounded-full font-semibold text-lg hover:shadow-lg transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                        <i class="fas fa-magic mr-2"></i>
+                        Analyze My Bill
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="hidden text-center py-12">
+                <div class="loading-spinner mx-auto mb-4"></div>
+                <p class="text-white text-lg">AI is analyzing your bill...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <div class="bill-result rounded-2xl p-8 mb-8">
+                    <h3 class="text-2xl font-bold mb-6" style="color: #2D3748; font-family: 'Hedvig Letters Sans', sans-serif;">
+                        Bill Analysis Results
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h4 class="text-lg font-semibold mb-4 text-[#38B2AC]">Bill Summary</h4>
+                            <div id="billSummary" class="space-y-2 text-sm">
+                                <!-- Bill summary will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-md">
+                            <h4 class="text-lg font-semibold mb-4 text-[#38B2AC]">Charge Breakdown</h4>
+                            <div id="chargeBreakdown" class="space-y-3">
+                                <!-- Charge breakdown will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-md mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-[#38B2AC]">AI Explanation</h4>
+                        <div id="aiExplanation" class="text-gray-700 leading-relaxed">
+                            <!-- AI explanation will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Savings Tips -->
+                <div class="savings-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-[#065f46]" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                        <i class="fas fa-piggy-bank mr-2"></i>
+                        Personalized Savings Tips
+                    </h3>
+                    <div id="savingsTips" class="grid md:grid-cols-2 gap-4">
+                        <!-- Savings tips will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                Why Choose This Bill?
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-xl p-8 text-center slide-in">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-eye text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Clear Visibility</h3>
+                    <p class="text-gray-300 text-sm">Understand every charge on your bill with simple explanations</p>
+                </div>
+                
+                <div class="glass-effect rounded-xl p-8 text-center slide-in" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">AI Powered</h3>
+                    <p class="text-gray-300 text-sm">Advanced AI analyzes your specific bill and usage patterns</p>
+                </div>
+                
+                <div class="glass-effect rounded-xl p-8 text-center slide-in" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-rupee-sign text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Save Money</h3>
+                    <p class="text-gray-300 text-sm">Get personalized tips to reduce your utility bills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 mt-16">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <h3 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h3>
+            </div>
+            <p class="text-gray-300 text-sm mb-4">© 2026 Bill Analyzer. Transforming utility bill confusion into clarity.</p>
+            <p class="text-gray-300 text-sm mb-4">DEVELOPED BY NIKETHAN KETANA.</p>
+        </div>
+    </footer>
+ <script src="https://unpkg.com/tesseract.js@v4.1.1/dist/tesseract.min.js"></script>
+
+    <script src="main.js"></script>
+</body>
+</html>

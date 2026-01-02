@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Bill Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Quattrocento+Sans&family=Liter&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .hero-title {
+            font-family: 'Hedvig Letters Sans', sans-serif;
+            background: linear-gradient(135deg, #38B2AC, #4FD1C7, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    
+    <!-- Navigation -->
+    <nav class="glass-effect fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <h1 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h1>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="index.html" class="text-white hover:text-[#38B2AC] transition-colors">Home</a>
+                <a href="#" class="text-[#38B2AC] font-semibold">About</a>
+                <a href="demo.html" class="text-white hover:text-[#38B2AC] transition-colors">Demo</a>
+                <a href="contact.html" class="text-white hover:text-[#38B2AC] transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-6">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h1 class="hero-title text-5xl md:text-6xl font-bold mb-6" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                About This Bill Analyzer
+            </h1>
+            <p class="text-white text-xl mb-8" style="font-family: 'Quattrocento Sans', sans-serif;">
+                Transforming utility bill confusion into clarity with AI-powered insights
+            </p>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    The Problem I’m Solving
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-exclamation-triangle text-3xl text-[#38B2AC] mr-4"></i>
+                            <h3 class="text-xl font-semibold text-white">Consumer Confusion</h3>
+                        </div>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li>• Complex tariff structures that are hard to understand</li>
+                            <li>• Discrepancies between online and physical bills</li>
+                            <li>• Inflated bills without clear explanations</li>
+                            <li>• No way to verify or dispute charges easily</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-xl p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-building text-3xl text-[#38B2AC] mr-4"></i>
+                            <h3 class="text-xl font-semibold text-white">Utility Challenges</h3>
+                        </div>
+                        <ul class="text-gray-300 space-y-2 text-sm">
+                            <li>• 84% revenue loss due to billing inefficiencies</li>
+                            <li>• 60% subsidies misdirected to wrong consumers</li>
+                            <li>• 50% non-revenue water loss</li>
+                            <li>• Massive customer complaints and disputes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Solution -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    My Solution
+                </h2>
+                
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-magic text-white text-3xl"></i>
+                    </div>
+                    <p class="text-white text-lg max-w-3xl mx-auto">
+                        This Bill Analyzer uses cutting-edge AI and OCR technology to automatically analyze utility bills, 
+                        explain charges in simple language, and provide personalized savings recommendations.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-6 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-camera text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">1. Upload</h3>
+                        <p class="text-gray-300 text-sm">Simply take a photo or upload your utility bill PDF</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-xl p-6 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-brain text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">2. Analyze</h3>
+                        <p class="text-gray-300 text-sm">AI extracts and explains every charge in simple language</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-xl p-6 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lightbulb text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">3. Save</h3>
+                        <p class="text-gray-300 text-sm">Get personalized recommendations to reduce your bills</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    Technology Stack
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Core Technologies</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-eye text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Advanced OCR for text extraction</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-cogs text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Rule engine for tariff analysis</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-robot text-[#38B2AC]"></i>
+                                <span class="text-gray-300">AI explanation generation</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-chart-line text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Analytics for usage patterns</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Key Features</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Multi-format bill processing</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Real-time analysis</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Personalized savings tips</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-[#38B2AC]"></i>
+                                <span class="text-gray-300">Mobile-friendly interface</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact & Vision -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 fade-in">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    My Vision
+                </h2>
+                
+                <div class="text-center mb-8">
+                    <p class="text-white text-lg max-w-4xl mx-auto leading-relaxed">
+                        I imagined a future where every Indian consumer easily understands their utility bills,
+                         makes better choices about usage, and uses simple tools to save money and resources.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-[#38B2AC] mb-2">10M+</div>
+                        <div class="text-white text-sm">Households to serve</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-[#38B2AC] mb-2">₹500Cr</div>
+                        <div class="text-white text-sm">Potential savings</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-[#38B2AC] mb-2">50%</div>
+                        <div class="text-white text-sm">Reduction in disputes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-2xl p-8 fade-in">
+                <h2 class="text-3xl font-bold text-white text-center mb-8" style="font-family: 'Hedvig Letters Sans', sans-serif;">
+                    DEVELOPED BY
+                </h2>
+                
+                <div class="grid md:grid-cols-4 gap-6">
+    <div class="md:col-start-2 md:col-span-2 text-center">
+                    <div class="text-center">
+                        <div class="w-60 h-90 bg-gradient-to-br from-[#38B2AC] to-[#4FD1C7] 
+            rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden">
+    <img 
+        src="1.jpg" 
+        alt="K"
+        class="w-full h-full object-cover"
+    />
+</div>
+                        <h3 class="text-lg font-semibold text-white mb-1">KETANA SAI NIKETHAN</h3>
+                        <p class="text-gray-300 text-sm mb-2">PURSUING B.TECH</p>
+                        <p class="text-gray-400 text-xs">COMPUTER SCIENCE ENGINEERING STUDENT</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 mt-16">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <h3 class="text-xl font-bold text-white" style="font-family: 'Hedvig Letters Sans', sans-serif;">Bill Analyzer</h3>
+            </div>
+            <p class="text-gray-300 text-sm mb-4">© 2026 BILL ANALYZER. Transforming utility bill confusion into clarity.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
